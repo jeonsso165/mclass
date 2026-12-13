@@ -1,7 +1,7 @@
 pipeline {
     agent any // 어떤 서버(=에이전트)에서든 실행 가능함
 
-    tooles {
+    tools {
         maven 'maven 3.9.12' // Jenkins Tools에 등록한 이름과 정확히 일치해야 함
     }
 
