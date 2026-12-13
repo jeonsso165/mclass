@@ -21,12 +21,29 @@ pipeline {
 
     stages {
         // 무슨작업하는지 작성하는 부분
+
         stage('Git Checkout') {
              steps {
                 //코드 작성부
                 // Jenkins가 연결된 Git 저장소에서 최신 코드 체크아웃
                 checkout scm
              }
+        }
+
+        stage('Maven Build') {
+            steps {
+                // 테스트 스킵하고 메이븐 빌드
+                // 빌드를 수행하면 demo-0.0.1-SANPSTOP.jar 파일이 만들어짐
+                sh 'mvn clean package -DskipTests'
+            }
+        }
+
+        stage('Prepare Jar') {
+            steps {
+                // 빌드 결과물을 app.jar라는 고정 이름으로 복사
+                sh 'cp target/demo-0.0.1-SNAPSHOT.jar ${JAR_FILE_NAME}'
+            }
+
         }
     }    
 }
